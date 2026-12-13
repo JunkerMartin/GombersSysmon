@@ -1,0 +1,30 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>de.gombers.sysmon</groupId>
+  <artifactId>GombersSysmon</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>GombersSysmon</name>
+  
+  <properties>
+		<java.version>25</java.version>
+		<maven.compiler.source>25</maven.compiler.source>
+		<maven.compiler.target>25</maven.compiler.target>
+		<gombers.common>1.4.1</gombers.common>
+	
+		<version.maven.org.glassfish.jaxb>4.0.9</version.maven.org.glassfish.jaxb>
+		<version.maven.jakarta.activation.api>2.2.0-M2</version.maven.jakarta.activation.api>
+		<version.maven.jakarta.xml.bind-api>4.1.0-M1</version.maven.jakarta.xml.bind-api>
+		<version.maven.jaxb-impl>4.0.9</version.maven.jaxb-impl>
+		<version.maven.jakartaee>11.0.0</version.maven.jakartaee>
+
+		<revision>1.0.0</revision>
+  </properties>
+  
+  <modules>
+		<module>GombersSysmon-Server</module>
+		<module>GombersSysmon-Watcher</module>
+  </modules>
+
+  
+</project>
