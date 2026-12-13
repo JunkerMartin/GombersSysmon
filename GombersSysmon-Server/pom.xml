@@ -9,4 +9,22 @@
   <artifactId>GombersSysmon-Server</artifactId>
   <version>1.0.0</version>
   <name>GombersSysmon-Server</name>
+  
+  <build>
+  <finalName>sysmon-agent</finalName>
+  <plugins>
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-jar-plugin</artifactId>
+      <configuration>
+        <archive>
+          <manifest>
+            <mainClass>de.gombers.sysmon.server.SysmonAgent</mainClass>
+          </manifest>
+        </archive>
+				</configuration>
+    </plugin>
+  </plugins>
+</build>
+  
 </project>

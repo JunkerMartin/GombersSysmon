@@ -1,0 +1,6 @@
+*.prefs
+.project
+/GombersSysmon-Watcher/.classpath
+/GombersSysmon-Watcher/target/**
+/GombersSysmon-Server/.classpath
+/GombersSysmon-Server/target/**
