@@ -1,0 +1,20 @@
+[Unit]
+Description=GombersSysmon Watcher – ueberwacht Rechner im LAN und warnt per Pushover/Mail
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sysmon
+Group=sysmon
+# @JAVA@ wird von install-watcher.sh durch den Java-Pfad ersetzt
+ExecStart=@JAVA@ -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Xmx48m -XX:+UseSerialGC -jar /opt/sysmon/sysmon-watcher.jar /etc/sysmon/watcher.properties
+Restart=always
+RestartSec=15
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
