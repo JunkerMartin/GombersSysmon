@@ -6,6 +6,16 @@
 # Dann:  sudo ./install-watcher.sh
 #
 # Abweichender Java-Pfad:  sudo JAVA_BIN=/opt/jdk-25/bin/java ./install-watcher.sh
+#
+# Restart: sudo systemctl restart sysmon-watcher
+# Test: 
+#   Zeige Ergebnisse: R="sudo -u sysmon /opt/temurin-25/bin/java -jar /opt/sysmon/sysmon-watcher.jar /etc/sysmon/watcher.properties" $R --once
+#   Teste Notifocation: R="sudo -u sysmon /opt/temurin-25/bin/java -jar /opt/sysmon/sysmon-watcher.jar /etc/sysmon/watcher.properties" $R --test
+# Status:
+#       systemctl status sysmon-watcher --no-pager 
+#       journalctl -u sysmon-watcher -n 5 --no-pager
+#
+
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
