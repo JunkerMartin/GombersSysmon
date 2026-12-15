@@ -1,6 +1,10 @@
 package de.gombers.sysmon.watcher;
 
 import javax.net.ssl.*;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.io.*;
 import java.net.*;
 import java.net.http.*;
@@ -21,6 +25,9 @@ import java.util.stream.Collectors;
  * Aufruf: java -jar sysmon-watcher.jar /etc/sysmon/watcher.properties [--once | --test]
  */
 public class SysmonWatcher {
+	
+	@SuppressWarnings("unused")
+	private final static Logger LOGGER = LoggerFactory.getLogger(SysmonWatcher.class);
 
     enum Level { OK, WARN, CRIT }
 
@@ -76,7 +83,7 @@ public class SysmonWatcher {
 
     void loop() throws InterruptedException {
         long interval = Long.parseLong(cfg.getProperty("check.interval.seconds", "60").trim());
-        log("Wächter gestartet, Ziele: " + targets() + ", Intervall " + interval + " s");
+        LOGGER.info("Wächter gestartet, Ziele: " + targets() + ", Intervall " + interval + " s");
         while (true) {
             for (String t : targets()) {
                 try {
@@ -209,12 +216,12 @@ public class SysmonWatcher {
 
     void notifyAll(String title, String message, Level level) {
         String body = message + "\n\nZeit: " + LocalDateTime.now().format(TS);
-        log(title + " | " + message.replace("\n", " | "));
+        LOGGER.info(title + " | " + message.replace("\n", " | "));
         if (bool("pushover.enabled", true)) {
-            try { pushover(title, body, level); } catch (Exception e) { log("Pushover fehlgeschlagen: " + e); }
+            try { pushover(title, body, level); } catch (Exception e) { LOGGER.error("Pushover fehlgeschlagen: " + e); }
         }
         if (bool("mail.enabled", true)) {
-            try { mail("[SysMon] " + title, body); } catch (Exception e) { log("Mail fehlgeschlagen: " + e); }
+            try { mail("[SysMon] " + title, body); } catch (Exception e) { LOGGER.error("Mail fehlgeschlagen: " + e); }
         }
     }
 
@@ -258,6 +265,7 @@ public class SysmonWatcher {
         List<String> to = Arrays.stream(cfg.getProperty("mail.to", "").split(","))
                 .map(String::trim).filter(s -> !s.isEmpty()).toList();
         if (host.isEmpty() || to.isEmpty()) throw new IOException("mail.smtp.host / mail.to fehlen");
+        LOGGER.info("user=[} - pass=[}", user, pass);
 
         Socket s;
         if (security.equals("ssl")) {
@@ -333,6 +341,7 @@ public class SysmonWatcher {
         }
 
         void cmd(String line, int... ok) throws IOException {
+        	LOGGER.info(line);
             out.write(line + "\r\n");
             out.flush();
             expect(ok);
@@ -365,8 +374,4 @@ public class SysmonWatcher {
     }
 
     static String b64(String s) { return Base64.getEncoder().encodeToString(s.getBytes(StandardCharsets.UTF_8)); }
-
-    static void log(String msg) {
-        System.out.println(msg); // systemd/journald ergänzt den Zeitstempel
-    }
 }
