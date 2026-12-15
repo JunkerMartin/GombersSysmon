@@ -5,6 +5,12 @@
 # Dann:  sudo ./install-agent.sh <IP-des-Raspberry-Pi>
 #
 # Abweichender Java-Pfad:  sudo JAVA_BIN=/opt/jdk-25/bin/java ./install-agent.sh <IP>
+#
+#  Kommandos;
+#  Restart: sudo systemctl restart sysmon-watcher
+#  Test: sudo -u sysmon java -jar /opt/sysmon/sysmon-agent.jar --once
+#  Status; systemctl status sysmon-agent --no-pager
+#          journalctl -u sysmon-agent -n 20 --no-pager# sollte "lauscht auf 0.0.0.0:9123" zeigen
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
