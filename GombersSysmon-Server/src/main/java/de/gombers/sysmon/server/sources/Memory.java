@@ -41,10 +41,4 @@ public class Memory implements SourceAnalyzer{
 	        return list;
 	    }
 
-	@Override
-	public List<Metric> analyze(Properties cfg) throws IOException {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
 }

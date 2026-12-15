@@ -4,10 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Properties;
 import java.util.stream.Stream;
 
 import de.gombers.sysmon.server.Helper;
@@ -51,11 +48,4 @@ public class Temperature implements SourceAnalyzer{
 		}
 		return list;
 	}
-
-	@Override
-	public List<Metric> analyze(Properties cfg) throws IOException {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
 }

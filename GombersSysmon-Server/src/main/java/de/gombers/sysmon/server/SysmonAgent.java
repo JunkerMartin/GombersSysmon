@@ -83,7 +83,7 @@ public class SysmonAgent {
 	List<Metric> collect() throws IOException {
 		List<Metric> list = new ArrayList<>();
 		list.addAll(new Memory().analyze());
-		list.addAll(new Storage().analyze(cfg));
+		list.addAll(new Storage(cfg).analyze());
 		list.addAll(new Temperature().analyze());
 		return list;
 	}

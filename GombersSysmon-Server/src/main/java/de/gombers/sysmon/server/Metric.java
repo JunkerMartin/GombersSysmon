@@ -6,6 +6,8 @@ public  record Metric(String key, double value, String unit, String label) {
     String line() {
     	String formattedValue = String.format(Locale.ROOT, "%.2f", value);
     	String formattedLabel = label.replace('\t', ' ');
-    	return String.format("%s\t%s\t%s", key, formattedValue, formattedLabel);
+//    	return String.format("\t%s%s%s%s", key, formattedValue, unit formattedLabel);
+    	return String.join("\t", key, formattedValue, unit, formattedLabel);
     }
 }
+
