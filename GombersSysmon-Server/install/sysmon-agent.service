@@ -1,0 +1,22 @@
+[Unit]
+Description=GombersSysmon Agent – stellt RAM/Swap/Speicher/Temperatur fuer den Raspberry Pi bereit
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sysmon
+Group=sysmon
+# @JAVA@ wird von install-agent.sh durch den Java-Pfad ersetzt
+ExecStart=@JAVA@ -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Xmx24m -XX:+UseSerialGC -jar /opt/sysmon/sysmon-agent.jar /etc/sysmon/agent.properties
+Restart=always
+RestartSec=15
+# Wenn RAM knapp wird, soll der Agent nicht als Erster vom OOM-Killer beendet werden
+OOMScoreAdjust=-500
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
