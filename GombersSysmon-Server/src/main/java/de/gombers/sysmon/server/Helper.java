@@ -8,7 +8,7 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 
-public class Helper {
+public final class Helper {
 
 	public static Double milli(Path p) {
 		try {

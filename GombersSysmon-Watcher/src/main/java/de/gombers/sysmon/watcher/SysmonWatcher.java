@@ -27,7 +27,7 @@ import java.util.stream.Collectors;
 public class SysmonWatcher {
 	
 	@SuppressWarnings("unused")
-	private final static Logger LOGGER = LoggerFactory.getLogger(SysmonWatcher.class);
+	private final static Logger LOGGER = LoggerFactory.getLogger(SysmonWatcher.class.getName());
 
     enum Level { OK, WARN, CRIT }
 
@@ -265,7 +265,6 @@ public class SysmonWatcher {
         List<String> to = Arrays.stream(cfg.getProperty("mail.to", "").split(","))
                 .map(String::trim).filter(s -> !s.isEmpty()).toList();
         if (host.isEmpty() || to.isEmpty()) throw new IOException("mail.smtp.host / mail.to fehlen");
-        LOGGER.info("user=[} - pass=[}", user, pass);
 
         Socket s;
         if (security.equals("ssl")) {
@@ -341,7 +340,6 @@ public class SysmonWatcher {
         }
 
         void cmd(String line, int... ok) throws IOException {
-        	LOGGER.info(line);
             out.write(line + "\r\n");
             out.flush();
             expect(ok);
