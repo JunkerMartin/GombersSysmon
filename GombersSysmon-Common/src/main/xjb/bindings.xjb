@@ -1,0 +1,20 @@
+<jxb:bindings version="3.0" xmlns:jxb="https://jakarta.ee/xml/ns/jaxb"
+	xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xjc="http://java.sun.com/xml/ns/jaxb/xjc">
+	schemaLocation="../xsd/DataModels.xml">  <!-- ← Pfad zu deiner XSD -->
+
+	<jxb:globalBindings>
+		<!-- Ersetzt xjc:simple aus allen XSDs -->
+		<xjc:simple />
+
+		<!-- NEU: xs:dateTime → ZonedDateTime, global für alle XSDs -->
+		<jxb:javaType name="java.time.ZonedDateTime" xmlType="xs:dateTime"
+			parseMethod="de.gombers.common.bindings.dto.adapter.ZonedDateTimeAdapter.parse"
+			printMethod="de.gombers.common.bindings.dto.adapter.ZonedDateTimeAdapter.print" />
+
+		<jxb:javaType name="java.time.LocalDate" xmlType="xs:date"
+			parseMethod="de.gombers.common.bindings.dto.adapter.LocalDateAdapter.parse"
+			printMethod="de.gombers.common.bindings.dto.adapter.LocalDateAdapter.print" />
+
+	</jxb:globalBindings>
+
+</jxb:bindings>

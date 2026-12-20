@@ -1,0 +1,91 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://dto.bindings.common.sysmon.gombers.de"
+	xmlns:Q1="http://dto.bindings.common.sysmon.gombers.de"
+	xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb" jaxb:version="3.0"
+	jaxb:extensionBindingPrefixes="xjc"
+	xmlns:xjc="http://java.sun.com/xml/ns/jaxb/xjc"
+	elementFormDefault="qualified">
+
+
+	<xs:simpleType name="ErrorTypeType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="THRESHOLD" />
+			<xs:enumeration value="FAILED" />
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="ThreshholdTypeType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="MINIMUM" />
+			<xs:enumeration value="MAXIMUM" />
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="FailureTypeType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="PROGRAM" />
+			<xs:enumeration value="TIME" />
+		</xs:restriction>
+	</xs:simpleType>
+
+
+	<xs:element name="ErrorListType" type="Q1:ErrorListType" />
+
+	<xs:complexType name="ErrorListType">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">All errors to report
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="error" type="Q1:ErrorType" minOccurs="0"
+				maxOccurs="unbounded" />
+		</xs:sequence>
+		<xs:attribute name="date" type="xs:string" />
+	</xs:complexType>
+
+	<xs:complexType name="ErrorType">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">Description of single error
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="key" type="xs:string" minOccurs="1"
+				maxOccurs="1" />
+			<xs:element name="threshholdError"
+				type="Q1:ThreshholdType" minOccurs="0" maxOccurs="1" />
+			<xs:element name="failedError" type="Q1:FailureType"
+				minOccurs="0" maxOccurs="1" />
+		</xs:sequence>
+		<xs:attribute name="timestamp" type="xs:dateTime" />
+		<xs:attribute name="error" type="Q1:ErrorTypeType" />
+	</xs:complexType>
+
+	<xs:complexType name="ThreshholdType">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">Error description of missing threshhold
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="threshhold" type="xs:double" />
+			<xs:element name="unit" type="xs:string" />
+			<xs:element name="current" type="xs:double" />
+			<xs:element name="msg" type="xs:string" />
+		</xs:sequence>
+		<xs:attribute name="timestamp" type="xs:dateTime" />
+		<xs:attribute name="error" type="Q1:ErrorTypeType" />
+		<xs:attribute name="threshholdType"
+			type="Q1:ThreshholdTypeType" />
+	</xs:complexType>
+
+	<xs:complexType name="FailureType">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">Error of module failing to run
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="failure" type="Q1:FailureTypeType" />
+			<xs:element name="msg" type="xs:string" />
+		</xs:sequence>
+	</xs:complexType>
+
+</xs:schema>

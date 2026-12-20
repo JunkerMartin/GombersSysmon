@@ -26,6 +26,7 @@
 	</properties>
 
 	<modules>
+		<module>GombersSysmon-Common</module>
 		<module>GombersSysmon-Server</module>
 		<module>GombersSysmon-Watcher</module>
 	</modules>
@@ -48,22 +49,34 @@
 	</build>
 
 	<dependencyManagement>
-	<dependencies>
-		<!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
-		<dependency>
-			<groupId>org.slf4j</groupId>
-			<artifactId>slf4j-api</artifactId>
-			<version>${slf4j.version}</version>
-		</dependency>
-	
-		<!-- https://mvnrepository.com/artifact/ch.qos.logback/logback-classic -->
-		<dependency>
-			<groupId>ch.qos.logback</groupId>
-			<artifactId>logback-classic</artifactId>
-			<version>${logback.version}</version>
-		</dependency>
+		<dependencies>
+			<!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
+			<dependency>
+				<groupId>org.slf4j</groupId>
+				<artifactId>slf4j-api</artifactId>
+				<version>${slf4j.version}</version>
+			</dependency>
 
-	</dependencies>
+			<!--
+			https://mvnrepository.com/artifact/ch.qos.logback/logback-classic -->
+			<dependency>
+				<groupId>ch.qos.logback</groupId>
+				<artifactId>logback-classic</artifactId>
+				<version>${logback.version}</version>
+			</dependency>
+
+			<dependency>
+				<groupId>de.gombers.common</groupId>
+				<artifactId>gombersCommon-basics</artifactId>
+				<version>${gombers.common}</version>
+			</dependency>
+			<dependency>
+				<groupId>de.gombers.common</groupId>
+				<artifactId>gombersCommon-properties</artifactId>
+				<version>${gombers.common}</version>
+			</dependency>
+
+		</dependencies>
 	</dependencyManagement>
 
 </project>

@@ -1,0 +1,41 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://dto.bindings.common.sysmon.gombers.de"
+	xmlns:Q1="http://dto.bindings.common.sysmon.gombers.de"
+	xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb" jaxb:version="3.0"
+	jaxb:extensionBindingPrefixes="xjc"
+	xmlns:xjc="http://java.sun.com/xml/ns/jaxb/xjc"
+	elementFormDefault="qualified">
+
+
+	<xs:simpleType name="AliveStatus">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="OK" />
+			<xs:enumeration value="ERROR" />
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:element name="AliveListType" type="Q1:AliveListType" />
+
+	<xs:complexType name="AliveListType">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">All known prices so far
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="alive" type="Q1:AliveType"
+				minOccurs="0" maxOccurs="unbounded" />
+		</xs:sequence>
+		<xs:attribute name="date" type="xs:string" />
+	</xs:complexType>
+
+	<xs:complexType name="AliveType">
+		<xs:annotation>
+			<xs:documentation xml:lang="en">Indicate still alive
+			</xs:documentation>
+		</xs:annotation>
+		<xs:attribute name="timestamp" type="xs:dateTime" />
+		<xs:attribute name="module" type="xs:string" />
+		<xs:attribute name="status" type="Q1:AliveStatus" />
+	</xs:complexType>
+
+</xs:schema>

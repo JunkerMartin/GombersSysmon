@@ -2,26 +2,18 @@
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>de.gombers.sysmon.watcher</groupId>
+	<artifactId>GombersSysmon-Watcher</artifactId>
+	<name>GombersSysmon-Watcher</name>
+
+
 	<parent>
 		<groupId>de.gombers.sysmon</groupId>
 		<artifactId>GombersSysmon</artifactId>
 		<version>1.0.0</version>
 	</parent>
-	<groupId>de.gombers.sysmon.watcher</groupId>
-	<artifactId>GombersSysmon-Watcher</artifactId>
-	<version>1.0.0</version>
-	<name>GombersSysmon-Watcher</name>
 
-	<dependencies>
-		<dependency>
-			<groupId>org.slf4j</groupId>
-			<artifactId>slf4j-api</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>ch.qos.logback</groupId>
-			<artifactId>logback-classic</artifactId>
-		</dependency>
-	</dependencies>
 
 	<build>
 		<finalName>sysmon-watcher</finalName>
@@ -39,11 +31,15 @@
 							<createDependencyReducedPom>false</createDependencyReducedPom>
 							<transformers>
 								<!-- Main-Class ins Manifest -->
-								<transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-									<mainClass>de.gombers.sysmon.watcher.SysmonWatcher</mainClass>
+								<transformer
+									implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+									<mainClass>
+										de.gombers.sysmon.watcher.SysmonWatcher</mainClass>
 								</transformer>
-								<!-- SLF4J 2 findet Logback über META-INF/services – muss zusammengeführt werden -->
-								<transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+								<!-- SLF4J 2 findet Logback über
+								META-INF/services – muss zusammengeführt werden -->
+								<transformer
+									implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer" />
 							</transformers>
 							<filters>
 								<filter>
@@ -54,7 +50,8 @@
 										<exclude>META-INF/*.RSA</exclude>
 										<exclude>META-INF/MANIFEST.MF</exclude>
 										<exclude>module-info.class</exclude>
-										<exclude>META-INF/versions/*/module-info.class</exclude>
+										<exclude>
+											META-INF/versions/*/module-info.class</exclude>
 									</excludes>
 								</filter>
 							</filters>
@@ -64,6 +61,22 @@
 			</plugin>
 		</plugins>
 	</build>
-	
+
+	<dependencies>
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-api</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>ch.qos.logback</groupId>
+			<artifactId>logback-classic</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>de.gombers.sysmon.common</groupId>
+			<artifactId>GemobersSysmon-Common</artifactId>
+			<version>${revision}</version>
+		</dependency>
+	</dependencies>
+
 
 </project>
