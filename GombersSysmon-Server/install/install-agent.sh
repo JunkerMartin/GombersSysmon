@@ -6,11 +6,12 @@
 #
 # Abweichender Java-Pfad:  sudo JAVA_BIN=/opt/jdk-25/bin/java ./install-agent.sh <IP>
 #
-#  Kommandos;
-#  Restart: sudo systemctl restart sysmon-watcher
-#  Test: sudo -u sysmon java -jar /opt/sysmon/sysmon-agent.jar --once
-#  Status; systemctl status sysmon-agent --no-pager
-#          journalctl -u sysmon-agent -n 20 --no-pager# sollte "lauscht auf 0.0.0.0:9123" zeigen
+#  Kommandos:
+#  Werte anzeigen:  sudo -u sysmon java -jar /opt/sysmon/sysmon-agent.jar /etc/sysmon/agent.properties --once
+#  Testnachricht:   sudo -u sysmon java -jar /opt/sysmon/sysmon-agent.jar /etc/sysmon/agent.properties --test
+#  Neustart:        sudo systemctl restart sysmon-agent
+#  Status:          systemctl status sysmon-agent --no-pager
+#                   journalctl -u sysmon-agent -n 20 --no-pager   # sollte "/alive erreichbar auf 0.0.0.0:9123" zeigen
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -87,6 +88,10 @@ fi
 
 sleep 2
 systemctl is-active --quiet sysmon-agent || { journalctl -u sysmon-agent -n 20 --no-pager; die "Agent läuft nicht"; }
+R="sudo -u sysmon $JAVA -jar /opt/sysmon/sysmon-agent.jar /etc/sysmon/agent.properties"
 echo
-echo "Fertig. Messwerte anzeigen:"
-echo "  sudo -u sysmon $JAVA -jar /opt/sysmon/sysmon-agent.jar --once"
+echo "Fertig. Nächste Schritte:"
+echo "  1) sudo nano /etc/sysmon/agent.properties   (Pushover, SMTP, Grenzwerte, stillalive.*)"
+echo "  2) $R --once     # alle Werte und Fehler, sendet nichts"
+echo "  3) $R --test     # Testnachricht über Pushover und Mail"
+echo "  4) sudo systemctl restart sysmon-agent"

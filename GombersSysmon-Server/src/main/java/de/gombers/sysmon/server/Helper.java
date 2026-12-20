@@ -10,6 +10,9 @@ import java.util.Set;
 
 public final class Helper {
 
+	private Helper() {
+	}
+
 	public static Double milli(Path p) {
 		try {
 			double c = Long.parseLong(read(p).orElse("")) / 1000.0;
