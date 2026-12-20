@@ -3,17 +3,24 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>de.gombers.sysmon.common</groupId>
-	<artifactId>GemobersSysmon-Common</artifactId>
-	<version>1.0.0</version>
-	
+	<artifactId>GombersSysmon-Common</artifactId>
+	<name>GombersSysmon-Common</name>
+
 	<parent>
 		<groupId>de.gombers.sysmon</groupId>
 		<artifactId>GombersSysmon</artifactId>
 		<version>1.0.0</version>
 	</parent>
 
+	<!--
+		Gemeinsamer Code für Server und Watcher:
+		- aus den XSDs erzeugte DTOs (AliveListType, ErrorType, ...)
+		- UniversalMarshaller (XML lesen/schreiben)
+		- Notifier (Pushover + E-Mail)
+		- StillAlive (Lebenszeichen-Dateien atomar schreiben / lesen)
+	-->
+
 	<build>
-		<finalName>sysmon-agent</finalName>
 		<plugins>
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
@@ -31,7 +38,7 @@
 					<clearOutputDir>true</clearOutputDir>
 					<extension>true</extension>
 					<sources>
-						<!-- only xsd files under here -->
+						<!-- nur *.xsd unterhalb dieses Ordners werden verarbeitet -->
 						<source>src/main/xsd</source>
 					</sources>
 					<xjbSources>
@@ -59,39 +66,34 @@
 						<artifactId>jaxb-impl</artifactId>
 						<version>${version.maven.jaxb-impl}</version>
 					</dependency>
-
 				</dependencies>
 			</plugin>
 		</plugins>
 	</build>
 
 	<dependencies>
+		<!-- nur die Logging-API; die Implementierung (Logback) bringen Server und Watcher mit -->
 		<dependency>
 			<groupId>org.slf4j</groupId>
 			<artifactId>slf4j-api</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>ch.qos.logback</groupId>
-			<artifactId>logback-classic</artifactId>
-		</dependency>
-		<!-- Source:
-		https://mvnrepository.com/artifact/jakarta.xml.bind/jakarta.xml.bind-api -->
-		<dependency>
 			<groupId>jakarta.xml.bind</groupId>
 			<artifactId>jakarta.xml.bind-api</artifactId>
-			<version>4.1.0-M2</version>
 		</dependency>
-		
-			<dependency>
-				<groupId>de.gombers.common</groupId>
-				<artifactId>gombersCommon-basics</artifactId>
-			</dependency>
-			<dependency>
-				<groupId>de.gombers.common</groupId>
-				<artifactId>gombersCommon-properties</artifactId>
-			</dependency>
-		
+		<dependency>
+			<groupId>org.glassfish.jaxb</groupId>
+			<artifactId>jaxb-runtime</artifactId>
+		</dependency>
+		<!-- ZonedDateTimeAdapter / LocalDateAdapter aus bindings.xjb -->
+		<dependency>
+			<groupId>de.gombers.common</groupId>
+			<artifactId>gombersCommon-basics</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>de.gombers.common</groupId>
+			<artifactId>gombersCommon-properties</artifactId>
+		</dependency>
 	</dependencies>
-
 
 </project>

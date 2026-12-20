@@ -18,7 +18,7 @@
 
 	<xs:complexType name="AliveListType">
 		<xs:annotation>
-			<xs:documentation xml:lang="en">All known prices so far
+			<xs:documentation xml:lang="en">Still-alive signals of one program, newest last
 			</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
@@ -30,12 +30,14 @@
 
 	<xs:complexType name="AliveType">
 		<xs:annotation>
-			<xs:documentation xml:lang="en">Indicate still alive
+			<xs:documentation xml:lang="en">Result of one program run
 			</xs:documentation>
 		</xs:annotation>
 		<xs:attribute name="timestamp" type="xs:dateTime" />
 		<xs:attribute name="module" type="xs:string" />
 		<xs:attribute name="status" type="Q1:AliveStatus" />
+		<!-- optional: reason for status ERROR -->
+		<xs:attribute name="msg" type="xs:string" use="optional" />
 	</xs:complexType>
 
 </xs:schema>

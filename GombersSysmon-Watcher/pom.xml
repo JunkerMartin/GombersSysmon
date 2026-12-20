@@ -36,7 +36,7 @@
 									<mainClass>
 										de.gombers.sysmon.watcher.SysmonWatcher</mainClass>
 								</transformer>
-								<!-- SLF4J 2 findet Logback über
+								<!-- SLF4J findet Logback und JAXB seine Implementierung über
 								META-INF/services – muss zusammengeführt werden -->
 								<transformer
 									implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer" />
@@ -63,18 +63,14 @@
 	</build>
 
 	<dependencies>
+		<!-- bringt Notifier, UniversalMarshaller, DTOs, JAXB und slf4j-api mit -->
 		<dependency>
-			<groupId>org.slf4j</groupId>
-			<artifactId>slf4j-api</artifactId>
+			<groupId>de.gombers.sysmon.common</groupId>
+			<artifactId>GombersSysmon-Common</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>ch.qos.logback</groupId>
 			<artifactId>logback-classic</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>de.gombers.sysmon.common</groupId>
-			<artifactId>GemobersSysmon-Common</artifactId>
-			<version>${revision}</version>
 		</dependency>
 	</dependencies>
 

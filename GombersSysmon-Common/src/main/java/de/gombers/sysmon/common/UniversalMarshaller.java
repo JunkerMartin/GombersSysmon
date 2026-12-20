@@ -1,8 +1,9 @@
-package de.gombers.sysmon.server;
+package de.gombers.sysmon.common;
 
 import java.io.File;
 import java.io.IOException;
 import java.io.Reader;
+import java.io.StringReader;
 import java.io.StringWriter;
 import java.io.Writer;
 import java.lang.reflect.Method;
@@ -20,7 +21,6 @@ import javax.xml.transform.stream.StreamSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.gombers.common.reflection.Tools;
 import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBElement;
 import jakarta.xml.bind.JAXBException;
@@ -29,15 +29,16 @@ import jakarta.xml.bind.Marshaller;
 /**
  * Ein Marshaller für alle JAXB-Typen. Thread-sicher.
  */
-public class UniversalMarshaller {
+public final class UniversalMarshaller {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(Tools.getClassName());
+    private static final Logger LOGGER = LoggerFactory.getLogger(UniversalMarshaller.class);
+
+    /** Wird beim ersten Zugriff auf die Klasse genau einmal angelegt – thread-sicher ohne synchronized. */
+    private static final UniversalMarshaller INSTANCE = new UniversalMarshaller();
 
     private final Map<Class<?>, JAXBContext> contexts = new ConcurrentHashMap<>();
     private final Map<Class<?>, FactoryCall> factoryCalls = new ConcurrentHashMap<>();
 
-    private static UniversalMarshaller marshaller = null;
-    
     private record FactoryCall(Object factory, Method method) {
         JAXBElement<?> wrap(Object value) {
             try {
@@ -47,14 +48,12 @@ public class UniversalMarshaller {
             }
         }
     }
-    
-    private UniversalMarshaller() {};
-    
+
+    private UniversalMarshaller() {
+    }
+
     public static UniversalMarshaller getInstance() {
-    	if (marshaller == null) {
-    		marshaller = new UniversalMarshaller();
-    	}
-    	return marshaller;
+        return INSTANCE;
     }
 
     // ---------------------------------------------------------------- Lesen
@@ -66,6 +65,11 @@ public class UniversalMarshaller {
             LOGGER.error("Fehler beim Unmarshalling von {} als {}", xmlFile.getAbsolutePath(), type.getSimpleName(), e);
             return Optional.empty();
         }
+    }
+
+    /** Liest XML aus einem String, z. B. die Antwort eines HTTP-Aufrufs. */
+    public <T> T unmarshal(String xml, Class<T> type) throws JAXBException {
+        return unmarshal(new StringReader(xml), type);
     }
 
     public <T> T unmarshal(Reader reader, Class<T> type) throws JAXBException {
